@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bxevymji3t5c0"]
 
-[ext_resource type="Script" uid="uid://cr54hg1hwpknt" path="res://ball.gd" id="1_x8fbi"]
+[ext_resource type="Script" uid="uid://cr54hg1hwpknt" path="res://ball/ball.gd" id="1_x8fbi"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cbx31"]
 bounce = 1.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cbx31"]
 
-[node name="Ball" type="RigidBody2D" unique_id=2048263915]
+[node name="RigidBody2D" type="RigidBody2D" unique_id=2048263915]
 physics_material_override = SubResource("PhysicsMaterial_cbx31")
 gravity_scale = 0.0
 lock_rotation = true

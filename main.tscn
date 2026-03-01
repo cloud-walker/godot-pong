@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://dv1uuf8ekm2l5"]
 
-[ext_resource type="PackedScene" uid="uid://cv6r2wbfv4e8f" path="res://paddle.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://bxevymji3t5c0" path="res://ball.tscn" id="2_0xm2m"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
-size = Vector2(1280, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
-size = Vector2(20, 720)
+[ext_resource type="PackedScene" uid="uid://cv6r2wbfv4e8f" path="res://paddle/paddle.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bxevymji3t5c0" path="res://ball/ball.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bwob1fxhw7ikm" path="res://wall/wall.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://l4jjcmhtsrb0" path="res://goal/goal.tscn" id="4_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1460709193]
 
@@ -22,29 +18,21 @@ position = Vector2(50, 360)
 [node name="PaddleRight" parent="." unique_id=499987780 instance=ExtResource("1_ig7tw")]
 position = Vector2(1230, 360)
 
-[node name="WallTop" type="StaticBody2D" parent="." unique_id=1712605814]
+[node name="WallTop" parent="." unique_id=661681141 instance=ExtResource("2_h2yge")]
 position = Vector2(640, 10)
+size = Vector2(1280, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=1044606919]
-shape = SubResource("RectangleShape2D_7dm0k")
-
-[node name="WallBottom" type="StaticBody2D" parent="." unique_id=732009440]
+[node name="WallBottom" parent="." unique_id=1984857566 instance=ExtResource("2_h2yge")]
 position = Vector2(640, 710)
+size = Vector2(1280, 20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=1307490133]
-shape = SubResource("RectangleShape2D_7dm0k")
-
-[node name="GoalLeft" type="Area2D" parent="." unique_id=347457471]
+[node name="GoalLeft" parent="." unique_id=52470548 instance=ExtResource("4_1bvp3")]
 position = Vector2(10, 360)
+size = Vector2(20, 720)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalLeft" unique_id=1576134008]
-shape = SubResource("RectangleShape2D_ig7tw")
-
-[node name="GoalRight" type="Area2D" parent="." unique_id=1818600177]
+[node name="GoalRight" parent="." unique_id=63834935 instance=ExtResource("4_1bvp3")]
 position = Vector2(1270, 360)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GoalRight" unique_id=1503785483]
-shape = SubResource("RectangleShape2D_ig7tw")
+size = Vector2(20, 720)
 
 [node name="Ball" parent="." unique_id=2048263915 instance=ExtResource("2_0xm2m")]
 position = Vector2(640, 360)
